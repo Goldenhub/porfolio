@@ -12,7 +12,7 @@ export const background: BackgroundEntry[] = [
     company: 'Marrket Africa',
     companyHref: 'https://marrket.africa',
     period: '2026 - now',
-    focus: 'WhatsApp commerce and fulfilment',
+    focus: 'WhatsApp commerce and fulfilment with Gemini LLM parsing',
   },
   {
     role: 'Fullstack Engineer',

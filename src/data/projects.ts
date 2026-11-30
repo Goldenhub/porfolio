@@ -14,9 +14,9 @@ export const projects: Project[] = [
     title: 'Marrket Africa',
     category: 'Conversational Commerce & Order Fulfillment',
     description:
-      'A WhatsApp-native grocery platform that turns typed or photographed shopping lists into priced, paid and delivered orders, with automated customer updates and streamlined picker, rider and admin workflows.',
+      'A WhatsApp-native grocery platform that uses an LLM (Gemini) to parse and structure text and image messages into shopping lists, then turns them into priced, paid and delivered orders with automated customer updates and streamlined picker, rider and admin workflows.',
     href: 'https://marrket.africa',
-    tags: ['WhatsApp Business API', 'OCR', 'Payments', 'Operations'],
+    tags: ['WhatsApp Business API', 'Gemini LLM', 'Payments', 'Operations'],
     featured: true,
   },
   {
@@ -39,7 +39,7 @@ export const projects: Project[] = [
   },
   {
     title: 'CyberEx',
-    category: 'Backend · Fintech CMS',
+    category: 'Contract · Backend · Fintech CMS',
     description:
       'Built the CMS backend for a Nigerian wallet and payments fintech’s marketing site: blog, banners, FAQs, testimonials, announcements, metrics and legal pages, all managed from the admin dashboard. Extended an inherited clean-architecture NestJS monolith with XSS-safe content, queued emails and role-based permissions.',
     href: 'https://cyberextech.com/',

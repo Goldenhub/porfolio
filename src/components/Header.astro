@@ -15,7 +15,11 @@ const links = [
     aria-label="Primary"
     class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4 text-sm sm:px-8"
   >
-    <a href="#top" class="shrink-0 font-semibold tracking-tight text-ink hover:text-accent">
+    <a
+      href="#top"
+      data-nav-home
+      class="nav-home shrink-0 font-semibold tracking-tight text-ink transition-colors hover:text-accent"
+    >
       {site.initials}<span class="ml-2 hidden font-normal text-stone-600 sm:inline"
         >{site.displayName}</span
       >
@@ -24,7 +28,11 @@ const links = [
     <div class="flex items-center gap-3 sm:gap-7">
       {
         links.map((link) => (
-          <a href={link.href} class="text-stone-600 transition-colors hover:text-accent">
+          <a
+            href={link.href}
+            data-nav-link
+            class="nav-link text-stone-600 transition-colors hover:text-accent"
+          >
             {link.label}
           </a>
         ))
@@ -40,3 +48,89 @@ const links = [
     </div>
   </nav>
 </header>
+
+<style>
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -6px;
+    left: 0;
+    height: 1px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .nav-link.is-active,
+  .nav-home.is-active {
+    color: var(--color-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-link::after {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const home = document.querySelector<HTMLAnchorElement>('[data-nav-home]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
+  const navItems = [home, ...links].filter((item): item is HTMLAnchorElement => !!item);
+  const sections = links
+    .map((link) => ({
+      link,
+      section: document.getElementById(link.hash.slice(1)),
+    }))
+    .filter((item): item is { link: HTMLAnchorElement; section: HTMLElement } => !!item.section);
+
+  let ticking = false;
+
+  const update = () => {
+    const line = window.scrollY + 96;
+    const atBottom =
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    let active: HTMLAnchorElement | null = home;
+
+    for (const item of sections) {
+      if (item.section.getBoundingClientRect().top + window.scrollY <= line) {
+        active = item.link;
+      }
+    }
+
+    if (atBottom) active = sections[sections.length - 1]?.link ?? active;
+
+    for (const link of navItems) {
+      const isActive = link === active;
+      link.classList.toggle('is-active', isActive);
+      if (isActive) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+
+    ticking = false;
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener('resize', update);
+  update();
+</script>
