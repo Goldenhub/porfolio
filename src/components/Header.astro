@@ -2,10 +2,12 @@
 import { site } from '../data/site';
 import ThemeToggle from './ThemeToggle.astro';
 
+// Background and Stack only show from the sm breakpoint up, so the mobile bar fits.
 const links = [
   { href: '#work', label: 'Work' },
   { href: '#about', label: 'About' },
-  { href: '#background', label: 'Background' },
+  { href: '#background', label: 'Background', wide: true },
+  { href: '#stack', label: 'Stack', wide: true },
   { href: '#contact', label: 'Contact' },
 ];
 ---
@@ -31,7 +33,10 @@ const links = [
           <a
             href={link.href}
             data-nav-link
-            class="nav-link text-stone-600 transition-colors hover:text-accent"
+            class:list={[
+              'nav-link text-stone-600 transition-colors hover:text-accent',
+              link.wide && 'hidden sm:inline',
+            ]}
           >
             {link.label}
           </a>
@@ -39,7 +44,7 @@ const links = [
       }
       <a
         href={site.cv}
-        class="hidden items-center gap-1 text-stone-600 transition-colors hover:text-accent sm:inline-flex"
+        class="inline-flex items-center gap-1 text-stone-600 transition-colors hover:text-accent"
       >
         CV <span aria-hidden="true">↗</span>
         <span class="sr-only">Download PDF</span>

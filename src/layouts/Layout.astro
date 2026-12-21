@@ -10,6 +10,8 @@ interface Props {
 
 const { title = `${site.name} - ${site.role}`, description = site.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+// Preview image made from design/og-image.html. Needs PUBLIC_SITE_URL at build time to be absolute.
+const ogImage = new URL('/og.png', Astro.site ?? Astro.url).href;
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -62,9 +64,14 @@ const personSchema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, ${site.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <script
       type="application/ld+json"

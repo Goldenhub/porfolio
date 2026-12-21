@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>LinkedIn banner</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; }
+  .banner {
+    position: relative;
+    width: 1584px;
+    height: 396px;
+    overflow: hidden;
+    background-color: #141312;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='180'%3E%3Cg fill='%23f5f2ee' fill-opacity='0.08' font-family='monospace' font-size='11'%3E%3Ctext x='22' y='32'%3E0%3C/text%3E%3Ctext x='148' y='28'%3E1%3C/text%3E%3Ctext x='92' y='78'%3E1%3C/text%3E%3Ctext x='212' y='96'%3E0%3C/text%3E%3Ctext x='40' y='132'%3E1%3C/text%3E%3Ctext x='168' y='150'%3E0%3C/text%3E%3Ctext x='118' y='172'%3E1%3C/text%3E%3C/g%3E%3C/svg%3E");
+    background-size: 240px 180px;
+    color: #f5f2ee;
+  }
+  /* Text sits on the right so LinkedIn's profile photo (bottom-left) never covers it */
+  .content {
+    position: absolute;
+    right: 140px;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: right;
+  }
+  h1 {
+    margin: 0;
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: 112px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  h1 em { color: #2dd4bf; }
+  .rule {
+    margin: 28px 0 0 auto;
+    width: 72px;
+    height: 3px;
+    background: #2dd4bf;
+  }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <div class="content">
+      <h1>Backend <em>Engineer</em></h1>
+      <div class="rule"></div>
+    </div>
+  </div>
+</body>
+</html>

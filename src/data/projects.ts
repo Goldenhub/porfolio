@@ -12,20 +12,21 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: 'Marrket Africa',
-    category: 'Conversational Commerce & Order Fulfillment',
+    category: 'WhatsApp commerce',
     description:
-      'A WhatsApp-native grocery platform that uses an LLM (Gemini) to parse and structure text and image messages into shopping lists, then turns them into priced, paid and delivered orders with automated customer updates and streamlined picker, rider and admin workflows.',
+      'As founding engineer, I built a WhatsApp grocery platform with no app to install. An LLM pipeline turns handwritten or typed lists into priced orders, with automatic payment reconciliation and refunds, and picker and rider dispatch.',
     href: 'https://marrket.africa',
-    tags: ['WhatsApp Business API', 'Gemini LLM', 'Payments', 'Operations'],
+    tags: ['WhatsApp Business API', 'Gemini LLM', 'Payments', 'NestJS', 'MongoDB'],
+    outcome: '98% zero-touch orders',
     featured: true,
   },
   {
     title: 'Heirmpire Real Estate',
-    category: 'Real-Estate Investment & Wealth Management',
+    category: 'Fintech · Real estate',
     description:
-      'A fintech platform where investors move from KYC onboarding to funding a wallet, subscribing to project offers and receiving payouts. Behind it sits an admin console with role-based approvals, compliance checks and live transaction monitoring.',
+      'A real-estate investment platform: KYC onboarding, wallet funding, project subscriptions and payouts, run from an admin console with role-based approvals, compliance checks and live transaction monitoring.',
     href: 'https://heirmpire.app',
-    tags: ['Fintech', 'KYC', 'RBAC', 'Admin console'],
+    tags: ['Fintech', 'KYC', 'RBAC', 'NestJS', 'MongoDB'],
     featured: true,
   },
   {
@@ -34,21 +35,22 @@ export const projects: Project[] = [
     description:
       'Utility payments infrastructure: automated processing, instant confirmations and back-office tracking, with CI/CD and production support built in.',
     href: 'https://usebillkit.com',
-    tags: ['Payments', 'Automation', 'Back office'],
-    brief: 'Utility payments infrastructure and back-office tracking',
+    tags: ['Payments', 'CI/CD', 'Production support'],
+    outcome: '~40% faster releases',
+    brief: 'Co-founder. Utility bill payments, with 95% of user issues resolved within 24 hours',
   },
   {
     title: 'CyberEx',
-    category: 'Contract · Backend · Fintech CMS',
+    category: 'Fintech · Contract backend',
     description:
-      'Built the CMS backend for a Nigerian wallet and payments fintech’s marketing site: blog, banners, FAQs, testimonials, announcements, metrics and legal pages, all managed from the admin dashboard. Extended an inherited clean-architecture NestJS monolith with XSS-safe content, queued emails and role-based permissions.',
+      'Built the CMS backend for a payments fintech’s website inside an inherited NestJS monolith: XSS-safe content, spam-resistant contact handling, queued emails and 9 new RBAC permissions, verified by ~90 end-to-end checks.',
     href: 'https://cyberextech.com/',
-    tags: ['NestJS', 'Prisma', 'BullMQ', 'Cloudflare R2'],
+    tags: ['NestJS', 'PostgreSQL', 'Prisma', 'BullMQ'],
     featured: true,
   },
   {
     title: 'Fileway',
-    category: 'Open Source · Storage Engine',
+    category: 'Open source · Storage',
     description:
       'Store files on local disk, Amazon S3, Cloudflare R2, Google Cloud Storage, Azure Blob, Supabase or Cloudinary through one small TypeScript API, without writing provider-specific code. Fileway is a zero-dependency storage engine built on Web Standards, with streaming operations and integrity checks.',
     href: 'https://usefileway.dev',
@@ -58,7 +60,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Mongeesy',
-    category: 'Open Source · MongoDB Learning',
+    category: 'Open source · Learning',
     description:
       'A zero-setup, browser-native playground for learning MongoDB. Write queries and aggregation pipelines, see results instantly, and practice document modelling without any database setup.',
     href: 'https://mongeesy.vercel.app',
@@ -68,7 +70,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Amysos Holdings',
-    category: 'Corporate Web Platform · Prena Resources Limited',
+    category: 'Corporate web platform',
     description:
       'Led the build for Prena Resources Limited from technical direction through deployment using Next.js and Sanity CMS, with technical SEO baked in.',
     href: 'https://amysosholdings.org',

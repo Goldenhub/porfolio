@@ -5,18 +5,14 @@ export const stackGroups = [
   },
   {
     title: 'Data & messaging',
-    items: ['PostgreSQL', 'MySQL', 'MSSQL', 'MongoDB', 'Redis', 'Apache Kafka'],
+    items: ['PostgreSQL', 'MySQL', 'MSSQL', 'MongoDB', 'Redis', 'Apache Kafka', 'BullMQ'],
   },
   {
-    title: 'Platform & delivery',
-    items: ['Docker', 'GitHub Actions', 'GitLab CI', 'Grafana', 'Sentry', 'PostHog'],
+    title: 'Platform & observability',
+    items: ['Docker', 'GitHub Actions', 'GitLab CI', 'Grafana', 'Sentry', 'Axiom', 'PostHog'],
   },
   {
-    title: 'Product & automation',
-    items: ['LLM pipelines', 'OCR', 'WhatsApp Business API', 'React', 'Next.js'],
-  },
-  {
-    title: 'Engineering leadership',
-    items: ['Technical curriculum design', 'Developer mentorship'],
+    title: 'Frontend',
+    items: ['React', 'Next.js'],
   },
 ];
