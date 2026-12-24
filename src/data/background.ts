@@ -33,6 +33,6 @@ export const background: BackgroundEntry[] = [
     company: 'Cinfores Limited',
     companyHref: 'https://www.cinfores.com',
     period: '2020 - 2025',
-    focus: 'Health management system that cut manual data errors ~40%. Designed the engineering training curriculum and mentored 80+ developers',
+    focus: 'Grew into leading the HealthTech team. Built a health management system that cut manual data errors ~40%, designed the engineering training curriculum and mentored 80+ developers',
   },
 ];
