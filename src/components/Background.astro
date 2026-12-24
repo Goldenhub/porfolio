@@ -22,9 +22,12 @@ import { background } from '../data/background';
                   href={entry.companyHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="hover:text-accent"
+                  class="group/link underline decoration-accent/50 decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
                 >
-                  {entry.company}
+                  {entry.company}<span
+                    class="ml-1 inline-block text-sm font-normal text-accent no-underline transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                    aria-hidden="true">↗</span
+                  ><span class="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : (
                 entry.company
