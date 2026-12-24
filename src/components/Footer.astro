@@ -33,6 +33,7 @@ const wordmark = letters.map(([letter, width], index) => ({
   {/* The name, with the ASCII code of each letter fading out below it like a reflection. */}
   <div class="mx-auto mt-8 max-w-5xl px-5 sm:mt-12 sm:px-8" aria-hidden="true">
     <svg
+      data-wordmark
       viewBox="0 0 1000 228"
       class="block h-auto w-full select-none overflow-visible font-sans text-ink"
       fill="currentColor"
@@ -49,8 +50,52 @@ const wordmark = letters.map(([letter, width], index) => ({
         {wordmark.map(({ letter, x }) => <text x={x} y="119">{letter}</text>)}
       </g>
       <g font-size="72" fill="url(#reflection)" transform="translate(0 226) scale(1 1.8)">
-        {wordmark.map(({ code, x }) => <text x={x} y="0">{code}</text>)}
+        {wordmark.map(({ code, x }) => <text x={x} y="0" data-code={code}>{code}</text>)}
       </g>
     </svg>
   </div>
 </footer>
+
+<script>
+  // The codes count up from 0 each time the name scrolls into view.
+  const wordmark = document.querySelector<SVGSVGElement>('[data-wordmark]');
+  const codes = [...document.querySelectorAll<SVGTextElement>('[data-code]')];
+
+  if (wordmark && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const duration = 1400; // ms each code spends counting
+    const stagger = 90; // ms between one code starting and the next
+    let frameId = 0;
+    let started = false;
+
+    const reset = () => {
+      cancelAnimationFrame(frameId);
+      started = false;
+      for (const code of codes) code.textContent = '0';
+    };
+
+    const play = () => {
+      started = true;
+      const start = performance.now();
+      const frame = (now: number) => {
+        let done = true;
+        codes.forEach((code, index) => {
+          const progress = Math.min(1, Math.max(0, (now - start - index * stagger) / duration));
+          // Fast at first, slowing as it nears the code.
+          code.textContent = String(Math.round(Number(code.dataset.code) * (1 - (1 - progress) ** 3)));
+          if (progress < 1) done = false;
+        });
+        if (!done) frameId = requestAnimationFrame(frame);
+      };
+      frameId = requestAnimationFrame(frame);
+    };
+
+    reset();
+    new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) reset();
+        else if (!started && entry.intersectionRatio >= 0.6) play();
+      },
+      { threshold: [0, 0.6] }
+    ).observe(wordmark);
+  }
+</script>
