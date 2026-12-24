@@ -19,7 +19,7 @@ export const background: BackgroundEntry[] = [
     company: 'Celebut',
     companyHref: 'https://celebut.com/',
     period: '2025 - 2026',
-    focus: 'Admin platform for 1,500+ users that made daily operations ~85% more efficient, and batched email jobs that cut peak server load ~25%',
+    focus: 'Social celebration and digital gifting. Admin platform for 1,500+ users that made daily operations ~85% more efficient, and batched email jobs that cut peak server load ~25%',
   },
   {
     role: 'Co-founder',
