@@ -22,11 +22,11 @@ export const projects: Project[] = [
   },
   {
     title: 'Heirmpire Real Estate',
-    category: 'Fintech · Real estate',
+    category: 'Financial services · Real estate',
     description:
       'A real-estate investment platform: KYC onboarding, wallet funding, project subscriptions and payouts, run from an admin console with role-based approvals, compliance checks and live transaction monitoring.',
     href: 'https://heirmpire.app',
-    tags: ['Fintech', 'KYC', 'RBAC', 'NestJS', 'MongoDB'],
+    tags: ['Financial services', 'KYC', 'RBAC', 'NestJS', 'MongoDB'],
     featured: true,
   },
   {
@@ -41,7 +41,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Fuunds',
-    category: 'Fintech · Creator funding',
+    category: 'Financial services · Creator funding',
     description:
       'A platform for discovering Nigerian-made products and funding the people behind them. Creators sign in with GitHub, prove they own their domain with a DNS record and receive payouts to their bank account; backers need no account.',
     href: 'https://usefuunds.com',
@@ -50,9 +50,9 @@ export const projects: Project[] = [
   },
   {
     title: 'CyberEx',
-    category: 'Fintech · Contract backend',
+    category: 'Financial services · Contract backend',
     description:
-      'Built the CMS backend for a payments fintech’s website inside an inherited NestJS monolith: XSS-safe content, spam-resistant contact handling, queued emails and 9 new RBAC permissions, verified by ~90 end-to-end checks.',
+      'Built the CMS backend for a payments company’s website inside an inherited NestJS monolith: XSS-safe content, spam-resistant contact handling, queued emails and 9 new RBAC permissions, verified by ~90 end-to-end checks.',
     href: 'https://cyberextech.com/',
     tags: ['NestJS', 'PostgreSQL', 'Prisma', 'BullMQ'],
     featured: true,
