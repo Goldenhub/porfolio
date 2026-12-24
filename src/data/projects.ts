@@ -40,6 +40,15 @@ export const projects: Project[] = [
     brief: 'Co-founder. Utility bill payments, with 95% of user issues resolved within 24 hours',
   },
   {
+    title: 'Fuunds',
+    category: 'Fintech · Creator funding',
+    description:
+      'A platform for discovering Nigerian-made products and funding the people behind them. Creators sign in with GitHub, prove they own their domain with a DNS record and receive payouts to their bank account; backers need no account.',
+    href: 'https://usefuunds.com',
+    tags: ['Payments', 'Creator payouts', 'DNS verification'],
+    brief: 'Discover Nigerian-made products and fund the creators behind them, no account needed',
+  },
+  {
     title: 'CyberEx',
     category: 'Fintech · Contract backend',
     description:

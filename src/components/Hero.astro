@@ -17,6 +17,68 @@ import { site } from '../data/site';
     >
       <span class="hero-name" data-name>{site.name}</span>
     </h1>
+    {/* Inline so it runs before the first paint: the finished name never flashes up first. */}
+    <script is:inline>
+      (function () {
+        var name = document.querySelector('[data-name]');
+        if (!name || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        var text = name.textContent;
+        var heading = name.parentElement;
+        var delay = 250; // ms before the first letter settles
+        var stagger = 45; // ms between letters settling
+        var swap = 50; // ms between random letters
+        // No M or W: they are too wide for most of the slots.
+        var lower = 'abcdefghijklnopqrstuvxyz';
+        var upper = 'ABCDEFGHIJKLNOPQRSTUVXYZ';
+
+        // The real letters stay in place, transparent, and hold the layout still.
+        // The random ones are drawn over them with ::before.
+        var chars = [];
+        name.textContent = '';
+        text.split('').forEach(function (letter) {
+          if (letter === ' ') {
+            name.appendChild(document.createTextNode(' '));
+            return;
+          }
+          var span = document.createElement('span');
+          span.className = 'shuffle-char';
+          span.textContent = letter;
+          name.appendChild(span);
+          chars.push({ span: span, set: letter === letter.toUpperCase() ? upper : lower });
+        });
+        heading.setAttribute('aria-label', text);
+        name.setAttribute('aria-hidden', 'true');
+
+        var shuffle = function (char) {
+          char.span.dataset.glyph = char.set[Math.floor(Math.random() * char.set.length)];
+        };
+        chars.forEach(shuffle);
+
+        var start = null;
+        var lastSwap = 0;
+        var settled = 0;
+        var frame = function (now) {
+          if (start === null) start = now;
+          while (settled < chars.length && now - start >= delay + settled * stagger) {
+            chars[settled].span.classList.remove('shuffle-char');
+            settled += 1;
+          }
+          if (settled === chars.length) {
+            name.textContent = text;
+            name.removeAttribute('aria-hidden');
+            heading.removeAttribute('aria-label');
+            return;
+          }
+          if (now - lastSwap >= swap) {
+            chars.slice(settled).forEach(shuffle);
+            lastSwap = now;
+          }
+          requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      })();
+    </script>
 
     <p
       class="hero-in mt-7 max-w-2xl text-lg leading-relaxed text-stone-600 sm:text-xl"
@@ -58,6 +120,19 @@ import { site } from '../data/site';
 <style>
   .hero-name {
     display: inline-block;
+  }
+
+  .hero-name :global(.shuffle-char) {
+    position: relative;
+    color: transparent;
+  }
+
+  .hero-name :global(.shuffle-char)::before {
+    content: attr(data-glyph);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--color-accent);
   }
 
   .hero-cursor {

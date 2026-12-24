@@ -9,4 +9,13 @@ import { site } from '../data/site';
     <p>© {new Date().getFullYear()} {site.name}</p>
     <p>Built with Astro · Deployed on Cloudflare Pages</p>
   </div>
+
+  {/* textLength keeps the wordmark exactly as wide as the page content in any system font. */}
+  <div class="mx-auto mt-8 max-w-5xl px-5 sm:mt-12 sm:px-8" aria-hidden="true">
+    <svg viewBox="0 0 1000 180" class="block h-auto w-full select-none fill-ink/[0.06] font-sans">
+      <text x="0" y="175" font-size="232" font-weight="800" textLength="1000" lengthAdjust="spacingAndGlyphs"
+        >{site.name.split(' ')[0]}</text
+      >
+    </svg>
+  </div>
 </footer>

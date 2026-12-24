@@ -25,8 +25,8 @@ const minorTicks = Array.from({ length: steps + 1 }, (_, index) => {
 ---
 
 <nav class="scroll-dial" aria-label="Page sections">
-  <div class="tuner-window">
-    <svg class="tuner-strip" viewBox="0 0 120 256" data-strip aria-hidden="true">
+  <div class="tuner-scale">
+    <svg class="tuner-strip" viewBox="0 0 120 256">
       {
         minorTicks.map((tick) => (
           <line
@@ -48,7 +48,7 @@ const minorTicks = Array.from({ length: steps + 1 }, (_, index) => {
         ))
       }
     </svg>
-    <span class="needle" aria-hidden="true"></span>
+    <span class="needle" data-needle aria-hidden="true"></span>
   </div>
 
   <button type="button" class="sound-toggle" data-sound aria-pressed="false" aria-label="Enable dial sounds">
@@ -86,23 +86,16 @@ const minorTicks = Array.from({ length: steps + 1 }, (_, index) => {
     }
   }
 
-  .tuner-window {
+  .tuner-scale {
     position: relative;
-    width: 132px;
-    height: 56px;
-    overflow: hidden;
-    border: 1px solid var(--color-stone-300);
-    border-radius: 3px;
-    background: var(--color-paper);
-    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+    width: 120px;
+    height: 256px;
   }
 
   .tuner-strip {
-    position: absolute;
-    inset: 0;
+    display: block;
     width: 120px;
     height: 256px;
-    will-change: transform;
   }
 
   .tick {
@@ -146,11 +139,13 @@ const minorTicks = Array.from({ length: steps + 1 }, (_, index) => {
   .needle {
     position: absolute;
     left: 0;
-    right: 0;
-    top: 27px;
+    /* Lines up with y = 28, the first tick; the script moves it down from there. */
+    top: 27.5px;
+    width: 28px;
     height: 1px;
     background: var(--color-accent);
     pointer-events: none;
+    will-change: transform;
   }
 
   .needle::before {
@@ -203,17 +198,18 @@ const minorTicks = Array.from({ length: steps + 1 }, (_, index) => {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .tuner-strip {
+    .needle {
       will-change: auto;
     }
   }
 </style>
 
 <script>
+  const steps = 40;
   const span = 200;
   const center = 28;
 
-  const strip = document.querySelector<SVGSVGElement>('[data-strip]');
+  const needle = document.querySelector<HTMLElement>('[data-needle]');
   const majors = [...document.querySelectorAll<SVGGElement>('.tick-major')];
   const toggle = document.querySelector<HTMLButtonElement>('[data-sound]');
   const soundText = document.querySelector<HTMLElement>('[data-sound-text]');
@@ -221,6 +217,8 @@ const minorTicks = Array.from({ length: steps + 1 }, (_, index) => {
   let maxScroll = 1;
   let lastY = window.scrollY;
   let lastSection = -1;
+  let lastStep = -1;
+  let lastMinorAt = 0;
   let majorFractions: number[] = [];
   let ticking = false;
 
@@ -229,7 +227,10 @@ const minorTicks = Array.from({ length: steps + 1 }, (_, index) => {
     for (const major of majors) {
       const element = document.getElementById(major.dataset.section ?? '');
       if (!element) continue;
-      const fraction = maxScroll > 0 ? Math.min(1, Math.max(0, (element.getBoundingClientRect().top + window.scrollY) / maxScroll)) : 0;
+      // Where the page lands when jumping to the section, so the needle meets its mark.
+      const offset = parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
+      const target = element.getBoundingClientRect().top + window.scrollY - offset;
+      const fraction = Math.min(1, Math.max(0, target / maxScroll));
       majorFractions.push(fraction);
       const y = center + fraction * span;
       const line = major.querySelector('line');
@@ -280,16 +281,17 @@ const minorTicks = Array.from({ length: steps + 1 }, (_, index) => {
     for (let i = 0; i < clickData.length; i += 1) clickData[i] = Math.random() * 2 - 1;
   };
 
-  const playTick = () => {
-    if (!soundOn || !audio || !master || !clickBuffer) return;
+  const playTick = ({ level = 1, pitch = 400, wave = 'triangle' as OscillatorType } = {}) => {
+    // While the browser is still blocking audio, ticks would queue up and play all at once.
+    if (!soundOn || !audio || audio.state !== 'running' || !master || !clickBuffer) return;
     const now = audio.currentTime;
 
     const osc = audio.createOscillator();
     const toneGain = audio.createGain();
-    osc.type = 'triangle';
-    osc.frequency.value = 400 + Math.random() * 80;
+    osc.type = wave;
+    osc.frequency.value = pitch + Math.random() * 80;
     toneGain.gain.setValueAtTime(0.0001, now);
-    toneGain.gain.exponentialRampToValueAtTime(0.028, now + 0.003);
+    toneGain.gain.exponentialRampToValueAtTime(0.028 * level, now + 0.003);
     toneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.028);
     osc.connect(toneGain).connect(master);
     osc.start(now);
@@ -302,18 +304,27 @@ const minorTicks = Array.from({ length: steps + 1 }, (_, index) => {
     band.frequency.value = 1500;
     band.Q.value = 1.2;
     const transientGain = audio.createGain();
-    transientGain.gain.setValueAtTime(0.012, now);
+    transientGain.gain.setValueAtTime(0.012 * level, now);
     transientGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.012);
     transient.connect(band).connect(transientGain).connect(master);
     transient.start(now);
     transient.stop(now + 0.02);
   };
 
+  // The small marks between sections get a quieter, higher tick than the sections do.
+  const playMinorTick = () => {
+    const now = performance.now();
+    // Keep fast scrolling from turning into a buzz.
+    if (now - lastMinorAt < 35) return;
+    lastMinorAt = now;
+    playTick({ level: 0.2, pitch: 620, wave: 'sine' });
+  };
+
   const update = () => {
     maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     updateMajorPositions();
     const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-    strip?.style.setProperty('transform', `translateY(${-progress * span}px)`);
+    needle?.style.setProperty('transform', `translateY(${progress * span}px)`);
 
     const dy = Math.abs(window.scrollY - lastY);
 
@@ -321,10 +332,13 @@ const minorTicks = Array.from({ length: steps + 1 }, (_, index) => {
     for (let i = 0; i < majorFractions.length; i += 1) {
       if (progress >= majorFractions[i] - 0.002) sectionIndex = i;
     }
-    if (sectionIndex !== lastSection) {
-      if (lastSection !== -1 && dy !== 0) playTick();
-      lastSection = sectionIndex;
+    const step = Math.floor(progress * steps + 0.001);
+    if (dy !== 0 && lastSection !== -1) {
+      if (sectionIndex !== lastSection) playTick();
+      else if (step !== lastStep) playMinorTick();
     }
+    lastSection = sectionIndex;
+    lastStep = step;
 
     if (soundOn && audio && noiseGain) {
       noiseGain.gain.setTargetAtTime(Math.min(0.012, dy / 12000), audio.currentTime, 0.03);
@@ -353,20 +367,26 @@ const minorTicks = Array.from({ length: steps + 1 }, (_, index) => {
     update();
   });
 
-  toggle?.addEventListener('click', async () => {
-    soundOn = !soundOn;
-    if (soundOn) {
+  const setSound = async (on: boolean) => {
+    soundOn = on;
+    toggle?.setAttribute('aria-pressed', String(on));
+    toggle?.setAttribute('aria-label', on ? 'Disable dial sounds' : 'Enable dial sounds');
+    if (soundText) soundText.textContent = on ? 'Sound on' : 'Sound off';
+
+    if (on) {
       setupAudio();
-      if (audio?.state === 'suspended') await audio.resume();
       master?.gain.setTargetAtTime(0.8, audio!.currentTime, 0.03);
-      window.setTimeout(() => playTick(), 60);
-    } else {
-      if (audio && master) master.gain.setTargetAtTime(0, audio.currentTime, 0.03);
-      if (noiseGain && audio) noiseGain.gain.setTargetAtTime(0, audio.currentTime, 0.03);
+      if (audio?.state === 'suspended') await audio.resume();
+    } else if (audio) {
+      master?.gain.setTargetAtTime(0, audio.currentTime, 0.03);
+      noiseGain?.gain.setTargetAtTime(0, audio.currentTime, 0.03);
     }
-    toggle.setAttribute('aria-pressed', String(soundOn));
-    toggle.setAttribute('aria-label', soundOn ? 'Disable dial sounds' : 'Enable dial sounds');
-    if (soundText) soundText.textContent = soundOn ? 'Sound on' : 'Sound off';
+  };
+
+  toggle?.addEventListener('click', async () => {
+    const on = !soundOn;
+    await setSound(on);
+    if (on) window.setTimeout(() => playTick(), 60);
   });
 
   for (const major of majors) {
