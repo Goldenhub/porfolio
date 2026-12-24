@@ -17,7 +17,7 @@ html.dark {
   --color-ink: #f5f2ee;
   --color-accent: #2dd4bf;
   --color-white: #1c1917;
-  --binary-pattern: url('/binary-dark.svg');
+  --ascii-pattern: url('/ascii-dark.svg');
 
   --color-stone-50: #1c1917;
   --color-stone-100: #262320;
@@ -62,7 +62,7 @@ html[data-theme='system'] [data-theme-value='system'] [data-theme-check] {
   }
 }
 
-@keyframes binary-drift {
+@keyframes ascii-drift {
   from {
     background-position: 0 0;
   }
@@ -89,7 +89,7 @@ html[data-theme='system'] [data-theme-value='system'] [data-theme-check] {
   html {
     -webkit-text-size-adjust: 100%;
     color-scheme: light;
-    --binary-pattern: url('/binary-light.svg');
+    --ascii-pattern: url('/ascii-light.svg');
   }
 
   html.dark {
@@ -98,9 +98,9 @@ html[data-theme='system'] [data-theme-value='system'] [data-theme-check] {
 
   body {
     background-color: var(--color-paper);
-    background-image: var(--binary-pattern);
+    background-image: var(--ascii-pattern);
     background-size: 240px 180px;
-    animation: binary-drift 40s linear infinite;
+    animation: ascii-drift 40s linear infinite;
     color: var(--color-ink);
     font-family: var(--font-sans);
   }

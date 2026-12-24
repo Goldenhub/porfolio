@@ -1,5 +1,25 @@
 ---
 import { site } from '../data/site';
+
+// How wide each letter draws, out of a 1000-wide canvas. The rest is shared as equal gaps, which
+// also leaves room for every two-digit code to sit centered under its letter, even the narrow I.
+const letters: [letter: string, width: number][] = [
+  ['C', 108],
+  ['H', 104],
+  ['I', 28],
+  ['B', 95],
+  ['U', 99],
+  ['E', 79],
+  ['Z', 91],
+  ['E', 79],
+];
+const total = letters.reduce((sum, [, width]) => sum + width, 0);
+const gap = (1000 - total) / (letters.length - 1);
+const wordmark = letters.map(([letter, width], index) => ({
+  letter,
+  code: letter.charCodeAt(0),
+  x: letters.slice(0, index).reduce((sum, [, before]) => sum + before + gap, 0) + width / 2,
+}));
 ---
 
 <footer class="border-t border-stone-200 py-8">
@@ -10,12 +30,27 @@ import { site } from '../data/site';
     <p>Built with Astro · Deployed on Cloudflare Pages</p>
   </div>
 
-  {/* textLength keeps the wordmark exactly as wide as the page content in any system font. */}
+  {/* The name, with the ASCII code of each letter fading out below it like a reflection. */}
   <div class="mx-auto mt-8 max-w-5xl px-5 sm:mt-12 sm:px-8" aria-hidden="true">
-    <svg viewBox="0 0 1000 180" class="block h-auto w-full select-none fill-ink/[0.06] font-sans">
-      <text x="0" y="175" font-size="232" font-weight="800" textLength="1000" lengthAdjust="spacingAndGlyphs"
-        >{site.name.split(' ')[0]}</text
-      >
+    <svg
+      viewBox="0 0 1000 228"
+      class="block h-auto w-full select-none overflow-visible font-sans text-ink"
+      fill="currentColor"
+      font-weight="800"
+      text-anchor="middle"
+    >
+      <defs>
+        <linearGradient id="reflection" gradientUnits="userSpaceOnUse" x1="0" y1="-52" x2="0" y2="0">
+          <stop offset="0" stop-color="currentColor" stop-opacity="0.045"></stop>
+          <stop offset="1" stop-color="currentColor" stop-opacity="0.015"></stop>
+        </linearGradient>
+      </defs>
+      <g font-size="165" fill-opacity="0.06">
+        {wordmark.map(({ letter, x }) => <text x={x} y="119">{letter}</text>)}
+      </g>
+      <g font-size="72" fill="url(#reflection)" transform="translate(0 226) scale(1 1.8)">
+        {wordmark.map(({ code, x }) => <text x={x} y="0">{code}</text>)}
+      </g>
     </svg>
   </div>
 </footer>
